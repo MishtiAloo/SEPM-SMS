@@ -1,0 +1,42 @@
+<!doctype html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+>
+  <head>
+    <title>SMS - Teachers</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+  </head>
+  <body>
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+    <div class="container">
+      <h1>👨‍🏫 Teachers</h1>
+      <div class="card">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Department</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="teacher, iter : ${teachers}">
+              <td th:text="${iter.count}"></td>
+              <td th:text="${teacher.name}"></td>
+              <td th:text="${teacher.email}"></td>
+              <td
+                th:text="${teacher.department != null ? teacher.department.name : '-'}"
+              ></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(teachers)}">
+              <td colspan="4" style="text-align: center">No teachers found.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </body>
+</html>

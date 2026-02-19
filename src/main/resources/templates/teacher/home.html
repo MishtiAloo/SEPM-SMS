@@ -1,0 +1,62 @@
+<!doctype html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+>
+  <head>
+    <title>SMS - Teacher Home</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+  </head>
+  <body>
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+    <div class="container">
+      <div class="card">
+        <h1>Welcome, <span th:text="${user.name}">Teacher</span>! 👋</h1>
+        <p>Role: <strong>Teacher</strong></p>
+        <p th:if="${user.department != null}">
+          Department: <strong th:text="${user.department.name}">-</strong>
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>Dashboard</h2>
+        <div style="display: flex; gap: 15px; flex-wrap: wrap">
+          <div class="stat-box">
+            <h3 th:text="${studentCount}">0</h3>
+            <p>Students</p>
+          </div>
+          <div class="stat-box">
+            <h3 th:text="${courseCount}">0</h3>
+            <p>Courses</p>
+          </div>
+          <div class="stat-box">
+            <h3 th:text="${departmentCount}">0</h3>
+            <p>Departments</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Quick Links</h2>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap">
+          <a th:href="@{/teacher/students}" class="btn btn-primary"
+            >👨‍🎓 Manage Students</a
+          >
+          <a th:href="@{/teacher/courses}" class="btn btn-primary"
+            >📖 Manage Courses</a
+          >
+          <a th:href="@{/teacher/departments}" class="btn btn-primary"
+            >🏢 View Departments</a
+          >
+          <a th:href="@{/teacher/teachers}" class="btn btn-primary"
+            >👨‍🏫 View Teachers</a
+          >
+          <a th:href="@{/teacher/profile}" class="btn btn-edit"
+            >👤 My Profile</a
+          >
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

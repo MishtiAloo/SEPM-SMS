@@ -1,0 +1,38 @@
+<!doctype html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+>
+  <body>
+    <nav th:fragment="navbar">
+      <div class="navbar">
+        <span class="brand">📚 SMS</span>
+
+        <div class="nav-links" sec:authorize="hasRole('STUDENT')">
+          <a th:href="@{/student/home}">Home</a>
+          <a th:href="@{/student/courses}">Courses</a>
+          <a th:href="@{/student/departments}">Departments</a>
+          <a th:href="@{/student/teachers}">Teachers</a>
+          <a th:href="@{/student/profile}">My Profile</a>
+        </div>
+
+        <div class="nav-links" sec:authorize="hasRole('TEACHER')">
+          <a th:href="@{/teacher/home}">Home</a>
+          <a th:href="@{/teacher/students}">Students</a>
+          <a th:href="@{/teacher/courses}">Courses</a>
+          <a th:href="@{/teacher/departments}">Departments</a>
+          <a th:href="@{/teacher/teachers}">Teachers</a>
+          <a th:href="@{/teacher/profile}">My Profile</a>
+        </div>
+
+        <form
+          th:action="@{/logout}"
+          method="post"
+          style="display: inline; margin-left: auto"
+        >
+          <button type="submit" class="logout-btn">Logout</button>
+        </form>
+      </div>
+    </nav>
+  </body>
+</html>

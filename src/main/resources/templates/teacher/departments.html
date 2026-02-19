@@ -1,0 +1,33 @@
+<!doctype html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+>
+  <head>
+    <title>SMS - Departments</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+  </head>
+  <body>
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+    <div class="container">
+      <h1>🏢 Departments</h1>
+      <div class="card">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Department Name</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="dept, iter : ${departments}">
+              <td th:text="${iter.count}"></td>
+              <td th:text="${dept.name}"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </body>
+</html>

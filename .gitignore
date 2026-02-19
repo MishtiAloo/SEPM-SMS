@@ -1,0 +1,72 @@
+# Maven
+target/
+*.jar
+*.war
+*.ear
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# IDE - IntelliJ
+.idea/
+*.iml
+
+# IDE - VS Code
+.vscode/
+
+# IDE - Eclipse
+.classpath
+.project
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+*.h2.db
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Build
+build/
+out/
+*.class
+
+# Gradle (if ever used)
+.gradle/
+
+# Test coverage
+coverage/
+.coverage
+.codecov
+
+# Sonar
+.sonarqube/
+.sonarlint/
+
+# Docker
+.dockerignore
+
+# Node/npm (if frontend)
+node_modules/
+
+# Misc
+*.swp
+*~

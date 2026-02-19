@@ -1,0 +1,80 @@
+<!doctype html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+>
+  <head>
+    <title>SMS - Course Form</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+  </head>
+  <body>
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+    <div class="container">
+      <h1 th:text="${course != null ? '✏️ Edit Course' : '➕ Add Course'}">
+        Course Form
+      </h1>
+      <div class="card">
+        <form
+          th:action="${course != null ? '/teacher/courses/edit/' + course.id : '/teacher/courses/add'}"
+          method="post"
+        >
+          <div class="form-group">
+            <label>Course Name</label>
+            <input
+              type="text"
+              name="name"
+              th:value="${course != null ? course.name : ''}"
+              required
+              placeholder="e.g. Data Structures"
+            />
+          </div>
+          <div class="form-group">
+            <label>Course Code</label>
+            <input
+              type="text"
+              name="code"
+              th:value="${course != null ? course.code : ''}"
+              required
+              placeholder="e.g. CS201"
+            />
+          </div>
+          <div class="form-group">
+            <label>Department</label>
+            <select name="departmentId" required>
+              <option value="">-- Select Department --</option>
+              <option
+                th:each="dept : ${departments}"
+                th:value="${dept.id}"
+                th:text="${dept.name}"
+                th:selected="${course != null and course.department != null and course.department.id == dept.id}"
+              ></option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Assigned Teacher</label>
+            <select name="teacherId" required>
+              <option value="">-- Select Teacher --</option>
+              <option
+                th:each="t : ${teachers}"
+                th:value="${t.id}"
+                th:text="${t.name}"
+                th:selected="${course != null and course.teacher != null and course.teacher.id == t.id}"
+              ></option>
+            </select>
+          </div>
+          <div style="display: flex; gap: 10px">
+            <button
+              type="submit"
+              class="btn btn-primary"
+              th:text="${course != null ? 'Update Course' : 'Add Course'}"
+            >
+              Save
+            </button>
+            <a th:href="@{/teacher/courses}" class="btn btn-danger">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>

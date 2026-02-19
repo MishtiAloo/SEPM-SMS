@@ -1,0 +1,50 @@
+<!doctype html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+>
+  <head>
+    <title>SMS - My Profile</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+  </head>
+  <body>
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+    <div class="container">
+      <h1>👤 My Profile</h1>
+
+      <div th:if="${param.updated}" class="alert alert-success">
+        Profile updated successfully!
+      </div>
+
+      <div class="card">
+        <form th:action="@{/teacher/profile}" method="post">
+          <div class="form-group">
+            <label>Name</label>
+            <input type="text" name="name" th:value="${user.name}" required />
+          </div>
+          <div class="form-group">
+            <label>Email (cannot be changed)</label>
+            <input type="email" th:value="${user.email}" disabled />
+          </div>
+          <div class="form-group">
+            <label>Role</label>
+            <input type="text" th:value="${user.role}" disabled />
+          </div>
+          <div class="form-group">
+            <label>Department</label>
+            <select name="departmentId" required>
+              <option
+                th:each="dept : ${departments}"
+                th:value="${dept.id}"
+                th:text="${dept.name}"
+                th:selected="${user.department != null and user.department.id == dept.id}"
+              ></option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>

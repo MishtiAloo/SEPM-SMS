@@ -1,0 +1,57 @@
+<!doctype html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+>
+  <head>
+    <title>SMS - Edit Student</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+  </head>
+  <body>
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+    <div class="container">
+      <h1>✏️ Edit Student</h1>
+      <div class="card">
+        <form
+          th:action="@{/teacher/students/edit/{id}(id=${student.id})}"
+          method="post"
+        >
+          <div class="form-group">
+            <label>Name</label>
+            <input
+              type="text"
+              name="name"
+              th:value="${student.name}"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input
+              type="email"
+              name="email"
+              th:value="${student.email}"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label>Department</label>
+            <select name="departmentId" required>
+              <option
+                th:each="dept : ${departments}"
+                th:value="${dept.id}"
+                th:text="${dept.name}"
+                th:selected="${student.department != null and student.department.id == dept.id}"
+              ></option>
+            </select>
+          </div>
+          <div style="display: flex; gap: 10px">
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+            <a th:href="@{/teacher/students}" class="btn btn-danger">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>

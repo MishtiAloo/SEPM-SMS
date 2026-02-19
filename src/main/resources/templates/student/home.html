@@ -1,0 +1,41 @@
+<!doctype html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+>
+  <head>
+    <title>SMS - Student Home</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+  </head>
+  <body>
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+    <div class="container">
+      <div class="card">
+        <h1>Welcome, <span th:text="${user.name}">Student</span>! 👋</h1>
+        <p>Role: <strong>Student</strong></p>
+        <p th:if="${user.department != null}">
+          Department: <strong th:text="${user.department.name}">-</strong>
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>Quick Links</h2>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap">
+          <a th:href="@{/student/courses}" class="btn btn-primary"
+            >📖 View Courses</a
+          >
+          <a th:href="@{/student/departments}" class="btn btn-primary"
+            >🏢 View Departments</a
+          >
+          <a th:href="@{/student/teachers}" class="btn btn-primary"
+            >👨‍🏫 View Teachers</a
+          >
+          <a th:href="@{/student/profile}" class="btn btn-edit"
+            >👤 My Profile</a
+          >
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
