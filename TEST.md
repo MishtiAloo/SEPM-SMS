@@ -36,7 +36,7 @@ Full Spring context tests using H2 in-memory database.
 mvn test
 ```
 
-### 2. Run Only Unit Tests
+### 2. Run Only Unit Tests (only)
 
 ```bash
 mvn test -Dtest="**.*ServiceTest"
